@@ -14,7 +14,8 @@ export function getDefaultData() {
             phone: '',
             linkedin: '',
             website: '',
-            location: ''
+            location: '',
+            photo: ''
         },
         summary: '',
         experience: [

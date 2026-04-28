@@ -2,7 +2,7 @@
    Resume Template Styles (rendered on white bg)
    ============================================ */
 
-/* Shared template variables */
+/* Shared template base */
 .resume-template {
     font-family: 'Inter', Arial, sans-serif;
     color: #1a1a2e;
@@ -19,16 +19,16 @@
 }
 
 .resume-template h2 {
-    font-size: 12pt;
+    font-size: 11pt;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 1.2px;
     margin-bottom: 8px;
     padding-bottom: 4px;
     border-bottom: 2px solid;
 }
 
 .resume-template h3 {
-    font-size: 11pt;
+    font-size: 10.5pt;
     margin-bottom: 2px;
 }
 
@@ -47,7 +47,63 @@
     color: #4a4a6a;
 }
 
-/* ---- Template: Classic ---- */
+.resume-summary {
+    font-size: 9.5pt;
+    color: #4a4a6a;
+    line-height: 1.6;
+    margin-bottom: 4px;
+}
+
+.resume-section {
+    margin-bottom: 16px;
+}
+
+.resume-entry {
+    margin-bottom: 12px;
+}
+
+.edu-grade {
+    font-size: 9pt;
+    color: #6b6b9a;
+    margin-top: 1px;
+}
+
+.entry-desc {
+    font-size: 9.5pt;
+    color: #4a4a6a;
+    margin-top: 2px;
+}
+
+.tech-line {
+    font-style: italic;
+}
+
+.resume-watermark {
+    text-align: center;
+    padding: 8px;
+    font-size: 7pt;
+    color: #aaa;
+    border-top: 1px solid #eee;
+    margin-top: 20px;
+}
+
+/* Photo */
+.resume-photo {
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 3px solid rgba(108, 92, 231, 0.3);
+}
+
+.resume-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ========================================
+   TEMPLATE: CLASSIC
+   ======================================== */
 .template-classic {
     padding: 48px;
 }
@@ -56,15 +112,22 @@
     text-align: center;
     margin-bottom: 24px;
     padding-bottom: 16px;
-    border-bottom: 2px solid #1a1a2e;
+    border-bottom: 2.5px solid #1a1a2e;
 }
 
 .template-classic .resume-name {
     font-family: 'Outfit', sans-serif;
-    font-size: 24pt;
+    font-size: 26pt;
     font-weight: 700;
     letter-spacing: 2px;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
+}
+
+.template-classic .resume-title {
+    font-size: 11pt;
+    color: #6C5CE7;
+    font-weight: 500;
+    margin-bottom: 10px;
 }
 
 .template-classic .resume-contact {
@@ -125,37 +188,51 @@
     color: #1a1a2e;
 }
 
-/* ---- Template: Modern ---- */
+/* ========================================
+   TEMPLATE: MODERN (with photo)
+   ======================================== */
 .template-modern {
     display: grid;
-    grid-template-columns: 200px 1fr;
+    grid-template-columns: 210px 1fr;
     padding: 0;
     gap: 0;
 }
 
 .template-modern .resume-sidebar {
-    background: #1a1a2e;
+    background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
     color: white;
-    padding: 40px 24px;
+    padding: 32px 20px;
+}
+
+.sidebar-photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 20px;
+    border: 3px solid rgba(108, 92, 231, 0.5);
+}
+
+.sidebar-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .template-modern .resume-sidebar h2 {
     color: white;
-    border-bottom-color: rgba(255, 255, 255, 0.2);
-    font-size: 10pt;
-    margin-top: 24px;
-}
-
-.template-modern .resume-sidebar h2:first-of-type {
-    margin-top: 0;
+    border-bottom-color: rgba(255, 255, 255, 0.15);
+    font-size: 9.5pt;
+    margin-top: 20px;
+    letter-spacing: 1.5px;
 }
 
 .template-modern .resume-sidebar .resume-contact {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    font-size: 8.5pt;
-    margin-bottom: 20px;
+    font-size: 8pt;
+    margin-bottom: 16px;
 }
 
 .template-modern .resume-sidebar .resume-contact span {
@@ -163,6 +240,7 @@
     align-items: center;
     gap: 6px;
     word-break: break-all;
+    opacity: 0.9;
 }
 
 .template-modern .resume-sidebar .skills-list {
@@ -171,21 +249,65 @@
 }
 
 .template-modern .resume-sidebar .skills-list li {
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(255, 255, 255, 0.85);
     padding: 4px 0;
-    font-size: 9pt;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 8.5pt;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sidebar-edu {
+    margin-bottom: 12px;
+}
+
+.sidebar-edu .edu-degree {
+    font-size: 8.5pt;
+    font-weight: 600;
+}
+
+.sidebar-edu .edu-school {
+    font-size: 8pt;
+    opacity: 0.8;
+}
+
+.sidebar-edu .edu-year {
+    font-size: 7.5pt;
+    opacity: 0.6;
+}
+
+.sidebar-edu .edu-grade {
+    font-size: 7.5pt;
+    opacity: 0.7;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.sidebar-cert {
+    margin-bottom: 8px;
+}
+
+.sidebar-cert .cert-name {
+    font-size: 8.5pt;
+    font-weight: 600;
+}
+
+.sidebar-cert .cert-issuer {
+    font-size: 8pt;
+    opacity: 0.7;
+}
+
+.sidebar-cert .cert-date {
+    font-size: 7.5pt;
+    opacity: 0.5;
 }
 
 .template-modern .resume-main {
-    padding: 40px 32px;
+    padding: 36px 32px;
 }
 
 .template-modern .resume-name {
     font-family: 'Outfit', sans-serif;
     font-size: 28pt;
     font-weight: 800;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
     color: #1a1a2e;
 }
 
@@ -199,8 +321,8 @@
 .template-modern .resume-main h2 {
     color: #6C5CE7;
     border-bottom-color: #6C5CE7;
-    font-size: 11pt;
-    margin-top: 24px;
+    font-size: 10.5pt;
+    margin-top: 20px;
 }
 
 .template-modern .entry-header {
@@ -221,7 +343,9 @@
     margin-bottom: 4px;
 }
 
-/* ---- Template: Creative ---- */
+/* ========================================
+   TEMPLATE: CREATIVE
+   ======================================== */
 .template-creative {
     padding: 0;
 }
@@ -229,20 +353,42 @@
 .template-creative .resume-header {
     background: linear-gradient(135deg, #6C5CE7 0%, #00B894 100%);
     color: white;
-    padding: 40px 48px;
+    padding: 36px 48px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.creative-photo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid rgba(255, 255, 255, 0.4);
+    flex-shrink: 0;
+}
+
+.creative-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.creative-header-text {
+    flex: 1;
 }
 
 .template-creative .resume-name {
     font-family: 'Outfit', sans-serif;
-    font-size: 32pt;
+    font-size: 30pt;
     font-weight: 800;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
 }
 
 .template-creative .resume-title {
     font-size: 12pt;
     opacity: 0.9;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
     font-weight: 300;
 }
 
@@ -261,14 +407,14 @@
 }
 
 .template-creative .resume-body {
-    padding: 32px 48px;
+    padding: 28px 48px;
 }
 
 .template-creative h2 {
     color: #6C5CE7;
     border-bottom-color: #6C5CE7;
     font-family: 'Outfit', sans-serif;
-    margin-top: 24px;
+    margin-top: 20px;
 }
 
 .template-creative h2:first-child {
@@ -310,16 +456,24 @@
     color: #6C5CE7;
 }
 
-/* ---- Template: ATS Clean ---- */
+/* ========================================
+   TEMPLATE: ATS CLEAN
+   ======================================== */
 .template-ats {
     padding: 40px 48px;
     font-family: 'Inter', Arial, Helvetica, sans-serif;
 }
 
 .template-ats .resume-name {
-    font-size: 20pt;
+    font-size: 22pt;
     font-weight: 700;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
+}
+
+.template-ats .ats-title {
+    font-size: 11pt;
+    color: #555;
+    margin-bottom: 8px;
 }
 
 .template-ats .resume-contact {
@@ -382,29 +536,244 @@
     color: #333;
 }
 
-/* Resume summary */
-.resume-summary {
-    font-size: 9.5pt;
+/* ========================================
+   TEMPLATE: ELEGANT (serif, 2-column body)
+   ======================================== */
+.template-elegant {
+    padding: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+.template-elegant .resume-header {
+    padding: 36px 44px;
+    border-bottom: 3px double #1a1a2e;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.elegant-name-block {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.elegant-photo {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #1a1a2e;
+    flex-shrink: 0;
+}
+
+.elegant-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.template-elegant .resume-name {
+    font-size: 26pt;
+    font-weight: 700;
+    font-family: Georgia, serif;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+}
+
+.template-elegant .resume-title {
+    font-size: 11pt;
+    color: #6b6b9a;
+    font-style: italic;
+    font-weight: 400;
+}
+
+.template-elegant .resume-header .resume-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 8.5pt;
     color: #4a4a6a;
-    line-height: 1.6;
+    text-align: right;
+    font-family: 'Inter', sans-serif;
+}
+
+.elegant-body {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 0;
+}
+
+.elegant-main {
+    padding: 28px 32px 28px 44px;
+    border-right: 1px solid #e0e0e0;
+}
+
+.elegant-side {
+    padding: 28px 24px;
+    background: #fafafa;
+}
+
+.template-elegant h2 {
+    font-family: Georgia, serif;
+    font-size: 11pt;
+    color: #1a1a2e;
+    border-bottom: 1px solid #1a1a2e;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 18px;
+    padding-bottom: 3px;
+}
+
+.template-elegant h2:first-child {
+    margin-top: 0;
+}
+
+.template-elegant .entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.template-elegant .entry-date {
+    font-size: 8.5pt;
+    color: #6b6b9a;
+    font-family: 'Inter', sans-serif;
+    font-style: italic;
+}
+
+.template-elegant .entry-subtitle {
+    font-size: 9pt;
+    color: #6b6b9a;
+    font-style: italic;
     margin-bottom: 4px;
 }
 
-/* Section spacing */
-.resume-section {
-    margin-bottom: 16px;
+.template-elegant .skills-list {
+    list-style: none;
+    padding-left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
 }
 
-.resume-entry {
-    margin-bottom: 12px;
+.template-elegant .skills-list li {
+    font-size: 9pt;
+    color: #4a4a6a;
+    padding: 2px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-family: 'Inter', sans-serif;
 }
 
-/* Watermark for free tier */
-.resume-watermark {
+.elegant-side h2 {
+    font-size: 10pt;
+    letter-spacing: 1.5px;
+}
+
+.elegant-side h3 {
+    font-size: 9.5pt;
+}
+
+.elegant-side .entry-date {
+    font-size: 8pt;
+}
+
+.elegant-side .entry-subtitle {
+    font-size: 8.5pt;
+}
+
+/* ========================================
+   TEMPLATE: MINIMAL (ultra-clean)
+   ======================================== */
+.template-minimal {
+    padding: 48px 56px;
+    font-family: 'Inter', -apple-system, sans-serif;
+}
+
+.template-minimal .resume-header {
     text-align: center;
-    padding: 8px;
-    font-size: 7pt;
-    color: #aaa;
-    border-top: 1px solid #eee;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+}
+
+.template-minimal .resume-name {
+    font-size: 28pt;
+    font-weight: 300;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: #1a1a2e;
+}
+
+.minimal-contact {
+    font-size: 9pt;
+    color: #888;
+    letter-spacing: 0.5px;
+    line-height: 1.8;
+}
+
+.template-minimal h2 {
+    font-size: 9pt;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #999;
+    border-bottom: 1px solid #e0e0e0;
     margin-top: 20px;
+    padding-bottom: 6px;
+    font-weight: 500;
+}
+
+.template-minimal .entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.template-minimal h3 {
+    font-size: 10.5pt;
+    font-weight: 600;
+}
+
+.template-minimal .entry-date {
+    font-size: 8.5pt;
+    color: #999;
+    font-weight: 400;
+}
+
+.template-minimal .entry-subtitle {
+    font-size: 9pt;
+    color: #777;
+    margin-bottom: 4px;
+}
+
+.minimal-skills {
+    font-size: 9.5pt;
+    color: #555;
+    line-height: 2;
+    letter-spacing: 0.3px;
+}
+
+.template-minimal .resume-summary {
+    text-align: center;
+    font-size: 9.5pt;
+    color: #555;
+    max-width: 420px;
+    margin: 0 auto;
+    line-height: 1.7;
+    font-style: italic;
+}
+
+.template-minimal .skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    padding-left: 0;
+}
+
+.template-minimal .skills-list li {
+    font-size: 9pt;
+    color: #555;
+    padding: 2px 0;
 }

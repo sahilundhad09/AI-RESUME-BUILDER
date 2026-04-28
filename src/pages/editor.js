@@ -197,10 +197,27 @@ function renderPersonalStep() {
       </div>
 
       <div class="form-section">
-        <div class="input-group">
-          <label for="location">Location</label>
-          <input type="text" class="input-field" id="location" name="personal.location" 
-                 placeholder="Mumbai, India" value="${val(p.location)}">
+        <div class="form-row" style="align-items:flex-start;">
+          <div class="input-group">
+            <label for="location">Location</label>
+            <input type="text" class="input-field" id="location" name="personal.location" 
+                   placeholder="Mumbai, India" value="${val(p.location)}">
+          </div>
+          <div class="input-group">
+            <label>Photo (for Modern template)</label>
+            <div style="display:flex;align-items:center;gap:var(--space-3);">
+              <div id="photoPreview" style="width:64px;height:64px;border-radius:50%;background:var(--color-bg-elevated);border:2px dashed var(--color-border);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;">
+                ${p.photo ? `<img src="${p.photo}" style="width:100%;height:100%;object-fit:cover;">` : '<span style="font-size:24px;opacity:0.3;">📷</span>'}
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px;">
+                <label class="btn btn-secondary btn-small" style="cursor:pointer;margin:0;font-size:11px;">
+                  📷 Upload Photo
+                  <input type="file" id="photoUpload" accept="image/*" style="display:none;">
+                </label>
+                ${p.photo ? '<button class="btn btn-secondary btn-small" id="removePhoto" style="font-size:11px;">✕ Remove</button>' : ''}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -943,6 +960,44 @@ function showStep(step) {
   // Re-init skills input if on skills step
   if (step === 3) {
     setTimeout(initSkillsInput, 50);
+  }
+
+  // Init photo upload if on personal step
+  if (step === 0) {
+    setTimeout(() => {
+      const photoInput = document.getElementById('photoUpload');
+      const removeBtn = document.getElementById('removePhoto');
+      if (photoInput) {
+        photoInput.addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          if (file.size > 2 * 1024 * 1024) {
+            showToast('Photo must be under 2MB');
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            resumeData.personal.photo = ev.target.result;
+            saveData(resumeData);
+            const preview = document.getElementById('photoPreview');
+            if (preview) preview.innerHTML = `<img src="${ev.target.result}" style="width:100%;height:100%;object-fit:cover;">`;
+            updatePreview();
+            showToast('Photo uploaded! 📷');
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+      if (removeBtn) {
+        removeBtn.addEventListener('click', () => {
+          resumeData.personal.photo = '';
+          saveData(resumeData);
+          const preview = document.getElementById('photoPreview');
+          if (preview) preview.innerHTML = '<span style="font-size:24px;opacity:0.3;">📷</span>';
+          updatePreview();
+          showToast('Photo removed.');
+        });
+      }
+    }, 50);
   }
 }
 

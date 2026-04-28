@@ -12,7 +12,7 @@ import { setPremium, isPremium } from './storage.js';
 // 4. Replace the key below with your Key ID
 // 5. For live payments, use your live key (starts with rzp_live_)
 const CONFIG = {
-    RAZORPAY_KEY: '',  // ← Paste your Razorpay Key ID here
+    RAZORPAY_KEY: 'rzp_test_SipcZRnSPnuMKF',  // ← Paste your Razorpay Key ID here
     BUSINESS_NAME: 'ResumeKraft',
     BUSINESS_LOGO: '',
     THEME_COLOR: '#6C5CE7',
