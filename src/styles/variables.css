@@ -1,0 +1,105 @@
+/* ============================================
+   ResumeKraft Design Tokens
+   ============================================ */
+
+:root {
+  /* Brand Colors */
+  --color-primary: #6C5CE7;
+  --color-primary-light: #A29BFE;
+  --color-primary-dark: #5A4BD1;
+  --color-secondary: #00B894;
+  --color-secondary-light: #55EFC4;
+  --color-secondary-dark: #00A383;
+  --color-accent: #FD79A8;
+  --color-accent-light: #FDA7DF;
+  --color-warning: #FDCB6E;
+  --color-error: #E17055;
+  --color-success: #00B894;
+
+  /* Gradient */
+  --gradient-primary: linear-gradient(135deg, #6C5CE7 0%, #00B894 100%);
+  --gradient-hero: linear-gradient(135deg, #0c0c1d 0%, #1a1a3e 50%, #0c0c1d 100%);
+  --gradient-card: linear-gradient(135deg, rgba(108,92,231,0.08) 0%, rgba(0,184,148,0.08) 100%);
+  --gradient-glow: radial-gradient(circle at 50% 50%, rgba(108,92,231,0.15) 0%, transparent 70%);
+
+  /* Neutrals */
+  --color-bg: #0B0B1A;
+  --color-bg-elevated: #12122A;
+  --color-bg-card: #1A1A3A;
+  --color-bg-input: #222248;
+  --color-surface: #252550;
+  --color-border: rgba(255,255,255,0.08);
+  --color-border-focus: rgba(108,92,231,0.5);
+  --color-text: #F0F0FF;
+  --color-text-secondary: #9B9BC0;
+  --color-text-muted: #6B6B9A;
+
+  /* Light mode for resume preview */
+  --resume-bg: #FFFFFF;
+  --resume-text: #1A1A2E;
+  --resume-text-secondary: #4A4A6A;
+  --resume-border: #E2E2F0;
+  --resume-accent: #6C5CE7;
+
+  /* Typography */
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.5rem;
+  --text-5xl: 3.5rem;
+  --text-6xl: 4.5rem;
+
+  --font-light: 300;
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.15);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.25);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.35);
+  --shadow-glow: 0 0 40px rgba(108,92,231,0.3);
+  --shadow-glow-green: 0 0 40px rgba(0,184,148,0.3);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+  --transition-spring: 500ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  /* Z-index */
+  --z-dropdown: 100;
+  --z-modal: 200;
+  --z-toast: 300;
+  --z-nav: 50;
+}
