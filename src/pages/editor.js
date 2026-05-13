@@ -1094,29 +1094,23 @@ async function handleDownload() {
     return;
   }
 
-  showToast('Generating PDF...');
+  showToast('Opening print dialog...');
 
-  // Create a hidden container for PDF generation
-  const pdfContainer = document.createElement('div');
-  pdfContainer.style.cssText = 'position:fixed;top:-9999px;left:-9999px;width:595px;';
-
-  const dataForPdf = {
-    ...resumeData,
-    showWatermark: !isPremium()
-  };
-
-  pdfContainer.innerHTML = template.render(dataForPdf);
-  document.body.appendChild(pdfContainer);
+  // Use the actual preview element for pixel-perfect PDF export
+  const previewEl = document.getElementById('resumePreview');
+  if (!previewEl || !previewEl.firstElementChild) {
+    showToast('Please wait for preview to load.');
+    return;
+  }
 
   const fileName = resumeData.personal.fullName
     ? resumeData.personal.fullName.replace(/\s+/g, '_') + '_Resume'
     : 'My_Resume';
 
-  const success = await exportToPDF(pdfContainer.firstElementChild, fileName);
-  document.body.removeChild(pdfContainer);
+  const success = await exportToPDF(previewEl.firstElementChild, fileName);
 
   if (success) {
-    showToast('PDF downloaded! 🎉');
+    showToast('Use "Save as PDF" in the print dialog 🎉');
   } else {
     showToast('Something went wrong. Please try again.');
   }

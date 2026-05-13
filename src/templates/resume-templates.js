@@ -1,5 +1,5 @@
 // ============================================
-// Resume Templates — Render Functions
+// Resume Templates — Enhanced Render Functions
 // ============================================
 
 export const TEMPLATES = {
@@ -38,16 +38,16 @@ export const TEMPLATES = {
 // ---- HELPERS ----
 function val(v, fallback = '') { return v || fallback; }
 
-function renderContactItem(icon, value) {
+function renderContactItem(icon, value, cssClass = '') {
   if (!value) return '';
-  return `<span>${icon} ${value}</span>`;
+  return `<span class="contact-item ${cssClass}"><span class="contact-icon">${icon}</span>${value}</span>`;
 }
 
 function renderBullets(bullets) {
   if (!bullets || bullets.length === 0) return '';
   const items = bullets.filter(b => b.trim());
   if (items.length === 0) return '';
-  return `<ul>${items.map(b => `<li>${b}</li>`).join('')}</ul>`;
+  return `<ul class="entry-bullets">${items.map(b => `<li>${b}</li>`).join('')}</ul>`;
 }
 
 function renderExperienceEntries(entries) {
@@ -160,18 +160,13 @@ function renderCustomSections(data) {
   return html;
 }
 
-// Photo helper
-function renderPhoto(photo, size = 90) {
-  if (!photo) return '';
-  return `<div class="resume-photo" style="width:${size}px;height:${size}px;"><img src="${photo}" alt="Photo"></div>`;
-}
-
 // ================================================================
-// TEMPLATE 1: CLASSIC
+// TEMPLATE 1: CLASSIC — Clean professional with accent top bar
 // ================================================================
 function renderClassic(data) {
   return `
     <div class="resume-template template-classic">
+      <div class="classic-accent-bar"></div>
       <div class="resume-header">
         <div class="resume-name">${val(data.personal.fullName, 'Your Full Name')}</div>
         ${data.personal.title ? `<div class="resume-title">${data.personal.title}</div>` : ''}
@@ -218,25 +213,25 @@ function renderClassic(data) {
 }
 
 // ================================================================
-// TEMPLATE 2: MODERN (with photo support)
+// TEMPLATE 2: MODERN — Sidebar layout with photo support
 // ================================================================
 function renderModern(data) {
   let sidebarExtras = '';
   if (hasLanguages(data)) {
-    sidebarExtras += `<h2>Languages</h2>
-      <ul class="skills-list">${data.languages.filter(l => l.name).map(l =>
-      `<li>${l.name}${l.proficiency ? ` — ${l.proficiency}` : ''}</li>`
-    ).join('')}</ul>`;
+    sidebarExtras += `<div class="sidebar-section"><h2>Languages</h2>
+      <ul class="sidebar-list">${data.languages.filter(l => l.name).map(l =>
+      `<li><span class="sidebar-item-text">${l.name}</span>${l.proficiency ? `<span class="sidebar-item-sub">${l.proficiency}</span>` : ''}</li>`
+    ).join('')}</ul></div>`;
   }
   if (hasCerts(data)) {
-    sidebarExtras += `<h2>Certifications</h2>
+    sidebarExtras += `<div class="sidebar-section"><h2>Certifications</h2>
       ${data.certifications.filter(c => c.name).map(c => `
         <div class="sidebar-cert">
           <div class="cert-name">${c.name}</div>
           ${c.issuer ? `<div class="cert-issuer">${c.issuer}</div>` : ''}
           ${c.date ? `<div class="cert-date">${c.date}</div>` : ''}
         </div>
-      `).join('')}`;
+      `).join('')}</div>`;
   }
 
   return `
@@ -246,33 +241,44 @@ function renderModern(data) {
           <div class="sidebar-photo">
             <img src="${data.personal.photo}" alt="Photo">
           </div>
-        ` : ''}
+        ` : `
+          <div class="sidebar-photo-placeholder">
+            <span>${(data.personal.fullName || 'U')[0].toUpperCase()}</span>
+          </div>
+        `}
 
-        <div class="resume-contact">
-          ${renderContactItem('✉', data.personal.email)}
-          ${renderContactItem('☎', data.personal.phone)}
-          ${renderContactItem('🔗', data.personal.linkedin)}
-          ${renderContactItem('🌐', data.personal.website)}
-          ${renderContactItem('📍', data.personal.location)}
+        <div class="sidebar-section">
+          <h2>Contact</h2>
+          <div class="resume-contact">
+            ${renderContactItem('✉', data.personal.email)}
+            ${renderContactItem('☎', data.personal.phone)}
+            ${renderContactItem('🔗', data.personal.linkedin)}
+            ${renderContactItem('🌐', data.personal.website)}
+            ${renderContactItem('📍', data.personal.location)}
+          </div>
         </div>
 
         ${data.skills && data.skills.length > 0 ? `
-          <h2>Skills</h2>
-          ${renderSkills(data.skills)}
+          <div class="sidebar-section">
+            <h2>Skills</h2>
+            ${renderSkills(data.skills)}
+          </div>
         ` : ''}
 
         ${hasEducation(data) ? `
-          <h2>Education</h2>
-          ${data.education.filter(e => e.degree || e.school).map(e => {
+          <div class="sidebar-section">
+            <h2>Education</h2>
+            ${data.education.filter(e => e.degree || e.school).map(e => {
     const isSchool = e.type === 'school';
     return `
-            <div class="sidebar-edu">
-              <div class="edu-degree">${val(e.degree)}</div>
-              <div class="edu-school">${val(e.school)}</div>
-              <div class="edu-year">${val(e.year)}</div>
-              ${e.gpa ? `<div class="edu-grade">${isSchool ? 'Percentage' : 'GPA'}: ${e.gpa}</div>` : ''}
-            </div>
-          `}).join('')}
+              <div class="sidebar-edu">
+                <div class="edu-degree">${val(e.degree)}</div>
+                <div class="edu-school">${val(e.school)}</div>
+                <div class="edu-year">${val(e.year)}</div>
+                ${e.gpa ? `<div class="edu-grade">${isSchool ? 'Percentage' : 'GPA'}: ${e.gpa}</div>` : ''}
+              </div>
+            `}).join('')}
+          </div>
         ` : ''}
 
         ${sidebarExtras}
@@ -281,6 +287,7 @@ function renderModern(data) {
       <div class="resume-main">
         <div class="resume-name">${val(data.personal.fullName, 'Your Full Name')}</div>
         <div class="resume-title">${val(data.personal.title, 'Professional Title')}</div>
+        <div class="modern-title-line"></div>
 
         ${data.summary ? `
           <div class="resume-section">
@@ -317,55 +324,90 @@ function renderModern(data) {
 }
 
 // ================================================================
-// TEMPLATE 3: CREATIVE
+// TEMPLATE 3: CREATIVE — Bold gradient header with personality
 // ================================================================
 function renderCreative(data) {
   return `
     <div class="resume-template template-creative">
       <div class="resume-header">
-        ${data.personal.photo ? `<div class="creative-photo"><img src="${data.personal.photo}" alt="Photo"></div>` : ''}
-        <div class="creative-header-text">
-          <div class="resume-name">${val(data.personal.fullName, 'Your Full Name')}</div>
-          <div class="resume-title">${val(data.personal.title, 'Professional Title')}</div>
-          <div class="resume-contact">
-            ${renderContactItem('✉', data.personal.email)}
-            ${renderContactItem('☎', data.personal.phone)}
-            ${renderContactItem('🔗', data.personal.linkedin)}
-            ${renderContactItem('📍', data.personal.location)}
+        <div class="creative-header-bg"></div>
+        <div class="creative-header-content">
+          ${data.personal.photo ? `<div class="creative-photo"><img src="${data.personal.photo}" alt="Photo"></div>` : ''}
+          <div class="creative-header-text">
+            <div class="resume-name">${val(data.personal.fullName, 'Your Full Name')}</div>
+            <div class="resume-title">${val(data.personal.title, 'Professional Title')}</div>
+            <div class="resume-contact">
+              ${renderContactItem('✉', data.personal.email)}
+              ${renderContactItem('☎', data.personal.phone)}
+              ${renderContactItem('🔗', data.personal.linkedin)}
+              ${renderContactItem('📍', data.personal.location)}
+            </div>
           </div>
         </div>
       </div>
 
       <div class="resume-body">
-        ${data.summary ? `
-          <div class="resume-section">
-            <h2>About Me</h2>
-            <p class="resume-summary">${data.summary}</p>
-          </div>
-        ` : ''}
+        <div class="creative-columns">
+          <div class="creative-main">
+            ${data.summary ? `
+              <div class="resume-section">
+                <h2><span class="section-icon">◆</span> About Me</h2>
+                <p class="resume-summary">${data.summary}</p>
+              </div>
+            ` : ''}
 
-        ${hasExperience(data) ? `
-          <div class="resume-section">
-            <h2>Experience</h2>
-            ${renderExperienceEntries(data.experience)}
-          </div>
-        ` : ''}
+            ${hasExperience(data) ? `
+              <div class="resume-section">
+                <h2><span class="section-icon">◆</span> Experience</h2>
+                ${renderExperienceEntries(data.experience)}
+              </div>
+            ` : ''}
 
-        ${hasEducation(data) ? `
-          <div class="resume-section">
-            <h2>Education</h2>
-            ${renderEducationEntries(data.education)}
+            ${hasProjects(data) ? `
+              <div class="resume-section">
+                <h2><span class="section-icon">◆</span> Projects</h2>
+                ${renderProjectEntries(data.projects)}
+              </div>
+            ` : ''}
           </div>
-        ` : ''}
 
-        ${data.skills && data.skills.length > 0 ? `
-          <div class="resume-section">
-            <h2>Skills</h2>
-            ${renderSkills(data.skills)}
+          <div class="creative-side">
+            ${hasEducation(data) ? `
+              <div class="resume-section">
+                <h2><span class="section-icon">◆</span> Education</h2>
+                ${renderEducationEntries(data.education)}
+              </div>
+            ` : ''}
+
+            ${data.skills && data.skills.length > 0 ? `
+              <div class="resume-section">
+                <h2><span class="section-icon">◆</span> Skills</h2>
+                ${renderSkills(data.skills)}
+              </div>
+            ` : ''}
+
+            ${hasCerts(data) ? `
+              <div class="resume-section">
+                <h2><span class="section-icon">◆</span> Certifications</h2>
+                ${renderCertifications(data.certifications)}
+              </div>
+            ` : ''}
+
+            ${hasLanguages(data) ? `
+              <div class="resume-section">
+                <h2><span class="section-icon">◆</span> Languages</h2>
+                ${renderLanguages(data.languages)}
+              </div>
+            ` : ''}
+
+            ${hasAwards(data) ? `
+              <div class="resume-section">
+                <h2><span class="section-icon">◆</span> Awards</h2>
+                ${renderAwards(data.awards)}
+              </div>
+            ` : ''}
           </div>
-        ` : ''}
-
-        ${renderCustomSections(data)}
+        </div>
         ${data.showWatermark ? '<div class="resume-watermark">Built with ResumeKraft — resumekraft.com</div>' : ''}
       </div>
     </div>
@@ -373,18 +415,20 @@ function renderCreative(data) {
 }
 
 // ================================================================
-// TEMPLATE 4: ATS CLEAN
+// TEMPLATE 4: ATS CLEAN — Maximum parsability, zero decoration
 // ================================================================
 function renderATS(data) {
   return `
     <div class="resume-template template-ats">
-      <div class="resume-name">${val(data.personal.fullName, 'Your Full Name')}</div>
-      ${data.personal.title ? `<div class="ats-title">${data.personal.title}</div>` : ''}
-      <div class="resume-contact">
-        ${renderContactItem('', data.personal.email)}
-        ${renderContactItem('', data.personal.phone)}
-        ${renderContactItem('', data.personal.linkedin)}
-        ${renderContactItem('', data.personal.location)}
+      <div class="ats-header">
+        <div class="resume-name">${val(data.personal.fullName, 'Your Full Name')}</div>
+        ${data.personal.title ? `<div class="ats-title">${data.personal.title}</div>` : ''}
+        <div class="resume-contact">
+          ${data.personal.email ? `<span>${data.personal.email}</span>` : ''}
+          ${data.personal.phone ? `<span>${data.personal.phone}</span>` : ''}
+          ${data.personal.linkedin ? `<span>${data.personal.linkedin}</span>` : ''}
+          ${data.personal.location ? `<span>${data.personal.location}</span>` : ''}
+        </div>
       </div>
 
       ${data.summary ? `
@@ -411,7 +455,7 @@ function renderATS(data) {
       ${data.skills && data.skills.length > 0 ? `
         <div class="resume-section">
           <h2>Skills</h2>
-          ${renderSkills(data.skills)}
+          <div class="ats-skills">${data.skills.join(' • ')}</div>
         </div>
       ` : ''}
 
@@ -422,7 +466,7 @@ function renderATS(data) {
 }
 
 // ================================================================
-// TEMPLATE 5: ELEGANT (NEW — serif font, refined spacing)
+// TEMPLATE 5: ELEGANT — Refined serif, 2-column body with accents
 // ================================================================
 function renderElegant(data) {
   return `
@@ -435,13 +479,15 @@ function renderElegant(data) {
             <div class="resume-title">${val(data.personal.title, 'Professional Title')}</div>
           </div>
         </div>
-        <div class="resume-contact">
-          ${renderContactItem('', data.personal.email)}
-          ${renderContactItem('', data.personal.phone)}
-          ${renderContactItem('', data.personal.linkedin)}
-          ${renderContactItem('', data.personal.location)}
+        <div class="resume-contact elegant-contact">
+          ${data.personal.email ? `<span>✉ ${data.personal.email}</span>` : ''}
+          ${data.personal.phone ? `<span>☎ ${data.personal.phone}</span>` : ''}
+          ${data.personal.linkedin ? `<span>🔗 ${data.personal.linkedin}</span>` : ''}
+          ${data.personal.location ? `<span>📍 ${data.personal.location}</span>` : ''}
         </div>
       </div>
+
+      <div class="elegant-divider"></div>
 
       <div class="elegant-body">
         <div class="elegant-main">
@@ -511,16 +557,17 @@ function renderElegant(data) {
 }
 
 // ================================================================
-// TEMPLATE 6: MINIMAL (NEW — ultra-clean, whitespace-focused)
+// TEMPLATE 6: MINIMAL — Ultra-clean, whitespace-focused
 // ================================================================
 function renderMinimal(data) {
   return `
     <div class="resume-template template-minimal">
       <div class="resume-header">
         <div class="resume-name">${val(data.personal.fullName, 'Your Full Name')}</div>
+        <div class="minimal-rule"></div>
         <div class="minimal-contact">
           ${[data.personal.email, data.personal.phone, data.personal.linkedin, data.personal.location]
-      .filter(Boolean).join(' · ')}
+      .filter(Boolean).join('  ·  ')}
         </div>
       </div>
 
@@ -547,7 +594,7 @@ function renderMinimal(data) {
       ${data.skills && data.skills.length > 0 ? `
         <div class="resume-section">
           <h2>Skills</h2>
-          <div class="minimal-skills">${data.skills.join(' · ')}</div>
+          <div class="minimal-skills">${data.skills.join('  ·  ')}</div>
         </div>
       ` : ''}
 
@@ -570,7 +617,7 @@ function renderMinimal(data) {
           <h2>Languages</h2>
           <div class="minimal-skills">${data.languages.filter(l => l.name).map(l =>
         `${l.name}${l.proficiency ? ` (${l.proficiency})` : ''}`
-      ).join(' · ')}</div>
+      ).join('  ·  ')}</div>
         </div>
       ` : ''}
 
